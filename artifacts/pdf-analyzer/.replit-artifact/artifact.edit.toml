@@ -1,0 +1,13 @@
+kind = "api"
+previewPath = "/"
+title = "AI PDF Document Analyzer"
+version = "1.0.0"
+id = "pdf-analyzer-streamlit-app"
+
+[[services]]
+localPort = 5000
+name = "AI PDF Document Analyzer"
+paths = ["/"]
+
+[services.development]
+run = "cd /home/runner/workspace/pdf-analyzer && streamlit run app.py --server.port 5000"
