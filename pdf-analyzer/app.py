@@ -5,7 +5,7 @@ import streamlit as st
 sys.path.insert(0, os.path.dirname(__file__))
 
 from modules.database import init_db
-from modules.auth import render_login_page, logout, require_admin
+from modules.auth import render_login_page, logout
 
 st.set_page_config(
     page_title="AI PDF Document Analyzer",

@@ -74,16 +74,32 @@ def render_comparison_section(user_id):
 
     path1 = os.path.join(UPLOAD_DIR, f"cmp1_{user_id}_{file1.name}")
     path2 = os.path.join(UPLOAD_DIR, f"cmp2_{user_id}_{file2.name}")
-    with open(path1, "wb") as f:
-        f.write(file1.getbuffer())
-    with open(path2, "wb") as f:
-        f.write(file2.getbuffer())
 
-    doc1 = fitz.open(path1)
-    doc2 = fitz.open(path2)
-    pages1, pages2 = doc1.page_count, doc2.page_count
-    doc1.close()
-    doc2.close()
+    file1_key = f"cmp_saved_1_{user_id}_{file1.name}_{file1.size}"
+    file2_key = f"cmp_saved_2_{user_id}_{file2.name}_{file2.size}"
+    if st.session_state.get("_cmp_key1") != file1_key:
+        with open(path1, "wb") as f:
+            f.write(file1.getbuffer())
+        st.session_state["_cmp_key1"] = file1_key
+        st.session_state["_cmp_path1"] = path1
+    if st.session_state.get("_cmp_key2") != file2_key:
+        with open(path2, "wb") as f:
+            f.write(file2.getbuffer())
+        st.session_state["_cmp_key2"] = file2_key
+        st.session_state["_cmp_path2"] = path2
+
+    path1 = st.session_state.get("_cmp_path1", path1)
+    path2 = st.session_state.get("_cmp_path2", path2)
+
+    try:
+        doc1 = fitz.open(path1)
+        doc2 = fitz.open(path2)
+        pages1, pages2 = doc1.page_count, doc2.page_count
+        doc1.close()
+        doc2.close()
+    except Exception as e:
+        st.error(f"Could not open PDF: {e}")
+        return
 
     col1, col2, col3 = st.columns(3)
     with col1:

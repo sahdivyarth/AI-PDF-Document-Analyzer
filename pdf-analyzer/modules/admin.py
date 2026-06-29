@@ -69,7 +69,6 @@ def render_user_management():
                  use_container_width=True)
 
     st.markdown("### ✏️ Manage User")
-    user_ids = [u["id"] for u in users]
     usernames = {u["id"]: u["username"] for u in users}
     roles = {u["id"]: u["role"] for u in users}
 

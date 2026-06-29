@@ -90,7 +90,10 @@ def render_ocr_section():
         st.info("Text-based PDF extraction still works via the PDF Reader.")
         if "current_text" in st.session_state and st.session_state.current_text:
             st.markdown("### 📝 Extracted Text (PyMuPDF)")
-            st.text_area("", value=st.session_state.current_text[:3000] + "...", height=300, label_visibility="collapsed")
+            preview = st.session_state.current_text[:3000]
+            if len(st.session_state.current_text) > 3000:
+                preview += "..."
+            st.text_area("", value=preview, height=300, label_visibility="collapsed")
         return
 
     if "current_doc" not in st.session_state or not st.session_state.current_doc:
@@ -111,6 +114,7 @@ def render_ocr_section():
     with col3:
         zoom = st.selectbox("Resolution", [1.5, 2.0, 2.5, 3.0], index=1)
 
+    page_num = 0
     if mode == "Single Page":
         page_num = st.slider("Page Number", 1, page_count, 1) - 1
 

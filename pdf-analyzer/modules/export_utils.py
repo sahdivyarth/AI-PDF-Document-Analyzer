@@ -173,8 +173,6 @@ def render_export_section():
         )
 
     with col3:
-        with st.spinner("Generating DOCX...") if False else st.empty():
-            pass
         docx_bytes = export_as_docx(export_text, filename)
         st.download_button(
             "📘 DOCX",

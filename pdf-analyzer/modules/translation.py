@@ -59,15 +59,15 @@ def render_translation_section():
         target_lang = st.selectbox("Target Language", lang_list, index=hindi_index)
 
     if swap:
-        st.session_state._swap_src = target_lang
-        st.session_state._swap_tgt = source_lang
+        st.session_state["_swap_src"] = target_lang
+        st.session_state["_swap_tgt"] = source_lang
         st.rerun()
 
-    if hasattr(st.session_state, "_swap_src"):
-        source_lang = st.session_state._swap_src
-        target_lang = st.session_state._swap_tgt
-        del st.session_state._swap_src
-        del st.session_state._swap_tgt
+    if "_swap_src" in st.session_state:
+        source_lang = st.session_state["_swap_src"]
+        target_lang = st.session_state["_swap_tgt"]
+        del st.session_state["_swap_src"]
+        del st.session_state["_swap_tgt"]
 
     tab1, tab2 = st.tabs(["📄 Translate Document", "✏️ Translate Custom Text"])
 
@@ -81,7 +81,6 @@ def render_translation_section():
         )
 
         max_chars = 8000
-        translate_chars = min(len(full_text), max_chars)
         if len(full_text) > max_chars:
             st.warning(f"⚠️ Document is large. Translating first {max_chars:,} characters.")
 
